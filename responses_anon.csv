@@ -1,0 +1,101 @@
+group,year,eats_noodles,brand_most_often,packets_per_week,monthly_spend_inr,late_night,if_out_of_stock,taste_rating,main_reason,usually_eaten
+Hosteller,2,Yes,Maggi,2-3,100-300,Often,Wait or look elsewhere,3,Taste,Plain
+Day scholar,1,Yes,Maggi,0-1,Under 100,Sometimes,Skip noodles,5,Habit,With cheese
+Day scholar,4,Yes,Maggi,3-4,300-500,Sometimes,Wait or look elsewhere,5,Taste,Plain
+Day scholar,2,Yes,Ching's,0-1,100-300,Sometimes,Wait or look elsewhere,5,Habit,Plain
+Day scholar,3,Yes,Maggi,0-1,Under 100,Never,Wait or look elsewhere,1,Taste,Plain
+Hosteller,1,Yes,Maggi,0-1,Under 100,Often,Skip noodles,5,Taste,Plain
+Day scholar,1,Yes,Top Ramen,0-1,100-300,Sometimes,Wait or look elsewhere,5,Taste,With Vegetable
+Hosteller,2,Yes,Maggi,0-1,Under 100,Sometimes,Switch to another brand,5,Taste,Plain
+Day scholar,2,Yes,Maggi,0-1,Under 100,Never,Switch to another brand,4,Quantity,With Egg
+Day scholar,1,Yes,Wai Wai,0-1,Under 100,Never,Switch to another brand,4,Taste,Plain
+Day scholar,1,Yes,Shin/Buldak,0-1,100-300,Sometimes,Wait or look elsewhere,1,Taste,With cheese
+Day scholar,4,Yes,Maggi,0-1,Under 100,Never,Skip noodles,4,Taste,Plain
+Day scholar,1,Yes,Maggi,0-1,Under 100,Sometimes,Wait or look elsewhere,3,Habit,With Vegetable
+Day scholar,2,Yes,Maggi,0-1,Under 100,Sometimes,Switch to another brand,4,Taste,Plain
+Hosteller,3,Yes,Maggi,0-1,Under 100,Sometimes,Switch to another brand,4,Taste,With Vegetable
+Hosteller,2,Yes,Maggi,0-1,Under 100,Sometimes,Wait or look elsewhere,4,Taste,Plain
+Hosteller,1,Yes,Maggi,0-1,Under 100,Often,Wait or look elsewhere,5,Taste,With cheese
+Hosteller,2,Yes,Maggi,2-3,100-300,Sometimes,Switch to another brand,2,Price,With Vegetable
+Hosteller,1,Yes,Maggi,0-1,Under 100,Sometimes,Skip noodles,3,Taste,With Egg
+Day scholar,2,Yes,Shin/Buldak,0-1,100-300,Sometimes,Switch to another brand,5,Taste,Plain
+Day scholar,3,Yes,Maggi,2-3,100-300,Sometimes,Switch to another brand,5,Price,Plain
+Faculty/staff,n/a,Yes,Maggi,0-1,Under 100,Sometimes,Switch to another brand,5,Taste,With Vegetable
+Day scholar,1,Yes,Shin/Buldak,0-1,Above 500,Sometimes,Wait or look elsewhere,5,Taste,Others
+Hosteller,2,Yes,Shin/Buldak,2-3,100-300,Often,Switch to another brand,4,Taste,Plain
+Hosteller,2,Yes,Maggi,3-4,100-300,Sometimes,Switch to another brand,4,Taste,Plain
+Hosteller,1,Yes,Maggi,2-3,300-500,Often,Wait or look elsewhere,5,Taste,Plain
+Day scholar,1,Yes,Maggi,0-1,Under 100,Sometimes,Switch to another brand,3,Taste,Plain
+Day scholar,3,Yes,Maggi,2-3,Under 100,Sometimes,Wait or look elsewhere,5,Taste,Plain
+Day scholar,2,Yes,Maggi,0-1,Under 100,Never,Switch to another brand,4,Price,Others
+Hosteller,2,Yes,Mixed,2-3,300-500,Sometimes,Switch to another brand,5,Taste,With Egg
+Hosteller,2,Yes,Yippee,2-3,Under 100,Sometimes,Switch to another brand,4,Taste,With Egg
+Hosteller,2,Yes,Maggi,0-1,Under 100,Sometimes,Wait or look elsewhere,4,Taste,Plain
+Day scholar,3,Yes,Yippee,2-3,100-300,Sometimes,Switch to another brand,2,Price,Plain
+Hosteller,4,Yes,Yippee,2-3,Under 100,Sometimes,Wait or look elsewhere,4,Availability,Plain
+Hosteller,2,Yes,Maggi,0-1,Under 100,Sometimes,Skip noodles,3,Price,With Vegetable
+Hosteller,2,Yes,Maggi,0-1,Under 100,Sometimes,Skip noodles,3,Price,With cheese
+Hosteller,2,Yes,Maggi,2-3,100-300,Sometimes,Skip noodles,4,Price,With Vegetable
+Hosteller,2,Yes,Yippee,5-6,Above 500,Sometimes,Switch to another brand,1,Taste,With cheese
+Day scholar,2,No,Maggi,0-1,Under 100,Never,Skip noodles,3,Habit,Plain
+Hosteller,1,Yes,Maggi,0-1,Under 100,Sometimes,Switch to another brand,4,Taste,Plain
+Hosteller,2,Yes,Maggi,0-1,Under 100,Often,Switch to another brand,4,Taste,Plain
+Hosteller,2,Yes,Maggi,2-3,Under 100,Sometimes,Switch to another brand,4,Taste,Plain
+Day scholar,1,Yes,Maggi,0-1,Under 100,Sometimes,Wait or look elsewhere,3,Price,With Vegetable
+Day scholar,2,Yes,Maggi,2-3,Under 100,Never,Switch to another brand,5,Taste,With Egg
+Day scholar,3,Yes,Top Ramen,4-5,300-500,Sometimes,Wait or look elsewhere,5,Habit,With Vegetable
+Hosteller,4,Yes,Wai Wai,3-4,100-300,Sometimes,Skip noodles,5,Taste,With cheese
+Day scholar,2,Yes,Top Ramen,6 or More,Above 500,Sometimes,Wait or look elsewhere,5,Quantity,With cheese
+Day scholar,3,Yes,Yippee,3-4,100-300,Sometimes,Switch to another brand,5,Availability,With Egg
+Faculty/staff,n/a,Yes,Top Ramen,4-5,300-500,Sometimes,Switch to another brand,5,Availability,Others
+Faculty/staff,n/a,Yes,Wai Wai,5-6,300-500,Sometimes,Wait or look elsewhere,5,Taste,With Vegetable
+Hosteller,2,Yes,Yippee,6 or More,300-500,Often,Wait or look elsewhere,3,Availability,With cheese
+Hosteller,2,No,None,0-1,Under 100,Never,Skip noodles,2,Habit,Plain
+Faculty/staff,n/a,Yes,Yippee,3-4,100-300,Sometimes,Skip noodles,3,Availability,With Vegetable
+Day scholar,3,No,Wai Wai,4-5,100-300,Never,Wait or look elsewhere,4,Price,With Vegetable
+Hosteller,1,No,Maggi,2-3,100-300,Sometimes,Wait or look elsewhere,3,Availability,With Egg
+Hosteller,3,No,Yippee,5-6,100-300,Often,Wait or look elsewhere,4,Habit,Others
+Hosteller,1,Yes,Maggi,0-1,Under 100,Never,Switch to another brand,5,Taste,Plain
+Day scholar,3,No,Maggi,0-1,Under 100,Never,Switch to another brand,4,Availability,Plain
+Hosteller,3,Yes,Top Ramen,4-5,300-500,Never,Wait or look elsewhere,5,Quantity,Plain
+Faculty/staff,n/a,No,Maggi,0-1,Under 100,Never,Switch to another brand,5,Quantity,Plain
+Hosteller,3,Yes,Yippee,5-6,Above 500,Sometimes,Skip noodles,5,Quantity,With cheese
+Day scholar,2,Yes,Wai Wai,4-5,300-500,Sometimes,Switch to another brand,3,Availability,With cheese
+Day scholar,2,Yes,Top Ramen,4-5,300-500,Sometimes,Switch to another brand,5,Habit,With cheese
+Day scholar,4,Yes,Wai Wai,4-5,100-300,Often,Switch to another brand,4,Availability,Others
+Hosteller,3,Yes,Yippee,3-4,100-300,Sometimes,Switch to another brand,3,Availability,With Egg
+Hosteller,3,Yes,Wai Wai,3-4,300-500,Sometimes,Wait or look elsewhere,4,Habit,With Egg
+Hosteller,3,Yes,Maggi,4-5,300-500,Never,Wait or look elsewhere,5,Habit,With Egg
+Hosteller,1,Yes,Maggi,4-5,Under 100,Sometimes,Wait or look elsewhere,4,Price,Plain
+Hosteller,2,Yes,Yippee,3-4,300-500,Sometimes,Wait or look elsewhere,2,Price,With Egg
+Day scholar,4,Yes,Top Ramen,4-5,300-500,Sometimes,Wait or look elsewhere,2,Price,With Egg
+Hosteller,2,Yes,Wai Wai,3-4,100-300,Sometimes,Skip noodles,4,Availability,With cheese
+Hosteller,2,Yes,Yippee,3-4,100-300,Sometimes,Switch to another brand,4,Taste,With cheese
+Hosteller,3,Yes,Wai Wai,5-6,300-500,Sometimes,Switch to another brand,3,Availability,With Egg
+Day scholar,1,Yes,Top Ramen,4-5,300-500,Sometimes,Switch to another brand,3,Taste,With cheese
+Hosteller,4,Yes,Top Ramen,3-4,300-500,Never,Skip noodles,4,Availability,Plain
+Hosteller,2,Yes,Top Ramen,4-5,300-500,Never,Wait or look elsewhere,4,Taste,With Vegetable
+Day scholar,4,Yes,Wai Wai,5-6,300-500,Often,Wait or look elsewhere,5,Habit,With cheese
+Hosteller,2,Yes,Top Ramen,3-4,100-300,Never,Switch to another brand,4,Taste,With Vegetable
+Day scholar,3,Yes,Yippee,4-5,300-500,Sometimes,Wait or look elsewhere,4,Availability,With cheese
+Hosteller,4,Yes,Top Ramen,4-5,Above 500,Never,Switch to another brand,5,Quantity,With Egg
+Faculty/staff,n/a,Yes,Maggi,4-5,Above 500,Sometimes,Skip noodles,5,Availability,With Vegetable
+Faculty/staff,n/a,Yes,Yippee,5-6,300-500,Sometimes,Switch to another brand,5,Taste,With cheese
+Day scholar,2,Yes,Top Ramen,5-6,Above 500,Sometimes,Switch to another brand,5,Taste,With cheese
+Hosteller,3,Yes,Maggi,4-5,300-500,Never,Skip noodles,5,Availability,Others
+Day scholar,1,Yes,Top Ramen,3-4,300-500,Often,Wait or look elsewhere,4,Taste,Plain
+Day scholar,2,No,Maggi,0-1,Under 100,Never,Switch to another brand,5,Taste,With Vegetable
+Hosteller,4,Yes,Yippee,6 or More,Above 500,Often,Wait or look elsewhere,5,Availability,With cheese
+Day scholar,4,Yes,Maggi,0-1,Under 100,Often,Switch to another brand,5,Taste,Plain
+Day scholar,2,Yes,Wai Wai,0-1,Under 100,Often,Switch to another brand,5,Taste,Plain
+Hosteller,2,Yes,Maggi,2-3,100-300,Sometimes,Skip noodles,4,Taste,With Vegetable
+Hosteller,1,Yes,Yippee,2-3,100-300,Sometimes,Switch to another brand,4,Taste,With cheese
+Hosteller,2,Yes,Wai Wai,2-3,100-300,Never,Switch to another brand,2,Taste,With Egg
+Day scholar,3,Yes,Wai Wai,5-6,Above 500,Sometimes,Switch to another brand,4,Habit,With cheese
+Day scholar,3,No,Wai Wai,0-1,Under 100,Never,Skip noodles,5,Taste,Plain
+Hosteller,2,Yes,Top Ramen,6 or More,300-500,Never,Switch to another brand,5,Habit,With cheese
+Faculty/staff,n/a,Yes,Yippee,6 or More,Above 500,Often,Skip noodles,4,Availability,Others
+Hosteller,2,Yes,Maggi,6 or More,Above 500,Sometimes,Switch to another brand,5,Taste,With Egg
+Day scholar,4,Yes,Wai Wai,5-6,300-500,Never,Wait or look elsewhere,5,Taste,Others
+Faculty/staff,n/a,Yes,Wai Wai,5-6,Above 500,Often,Switch to another brand,4,Habit,Others
+Hosteller,3,Yes,Top Ramen,5-6,Above 500,Sometimes,Wait or look elsewhere,5,Quantity,Plain

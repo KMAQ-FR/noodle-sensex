@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2 AM Bowl: how UPES eats instant noodles | Kabeer Danish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yolk: #ffcf33;
+    --ink: #1e2340;
+    --ink-2: #4a5070;
+    --rule: #dfe2ec;
+    --steam: #f2f4f9;
+    --paper: #ffffff;
+    --maggi: #e23d28;
+    --ramen: #2f4cdd;
+    --yippee: #f28c28;
+    --waiwai: #2e8b57;
+    --korean: #8e44ad;
+    --other: #9aa0b4;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size: 18px; line-height: 1.6;
+  }
+  a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--yolk); }
+  a:hover { text-decoration-color: var(--maggi); }
+  :focus-visible { outline: 3px solid var(--ramen); outline-offset: 2px; }
+
+  h1, h2, h3, .display { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  h1 { font-size: clamp(36px, 4.9vw, 60px); margin: 0 0 20px; max-width: 15ch; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); margin: 72px 0 14px; max-width: 22ch; }
+  h3 { font-size: 22px; font-weight: 700; margin: 36px 0 8px; letter-spacing: -0.01em; }
+  p { margin: 0 0 16px; }
+
+  .col { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+  .wide { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+
+  /* Hero */
+  .hero { background: var(--yolk); padding: 44px 0 52px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: start; }
+  .hero .intro { font-size: 20px; max-width: 34ch; }
+  .byline { font-size: 15px; color: var(--ink); margin-top: 26px; }
+  .board { background: var(--paper); border-radius: 14px; padding: 20px 20px 16px; box-shadow: 0 2px 0 var(--ink); border: 2px solid var(--ink); }
+  .toggle { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; padding: 3px; margin-bottom: 16px; }
+  .toggle button {
+    font: 700 15px/1 "Atkinson Hyperlegible", sans-serif; color: var(--ink);
+    background: none; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer;
+  }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .race { position: relative; height: 252px; }
+  .lane { position: absolute; left: 0; right: 0; height: 36px; display: grid; grid-template-columns: 112px 1fr 58px; gap: 10px; align-items: center; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .lane .name { font-weight: 700; font-size: 16px; white-space: nowrap; }
+  .lane .bar { height: 24px; border-radius: 4px; transition: width .7s cubic-bezier(.2,.8,.2,1); }
+  .lane .num { font: 700 16px/1 "Bricolage Grotesque", sans-serif; text-align: right; }
+  .board .caption { font-size: 14px; color: var(--ink-2); margin: 10px 0 0; min-height: 44px; }
+
+  /* Figures */
+  figure { margin: 26px 0 30px; }
+  figcaption { font-size: 15px; color: var(--ink-2); margin-top: 8px; max-width: 62ch; }
+  svg text { font-family: "Atkinson Hyperlegible", sans-serif; fill: var(--ink); }
+  .chart { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .pull { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: clamp(24px, 3vw, 31px); line-height: 1.2; letter-spacing: -0.01em; border-left: 6px solid var(--yolk); padding: 4px 0 4px 18px; margin: 30px 0; max-width: 26ch; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+
+  /* Explorer */
+  .explore { background: var(--steam); padding: 44px 0 50px; margin-top: 72px; }
+  .explore h2 { margin-top: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 18px 28px; margin: 18px 0 22px; }
+  .filters fieldset { border: 0; padding: 0; margin: 0; }
+  .filters legend { font-size: 14px; color: var(--ink-2); margin-bottom: 6px; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { font: 15px/1 "Atkinson Hyperlegible", sans-serif; color: var(--ink); background: var(--paper); border: 1.5px solid var(--rule); border-radius: 999px; padding: 8px 13px; cursor: pointer; }
+  .chips button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .readout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+  .facts { margin: 0; padding: 0; list-style: none; }
+  .facts li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule); padding: 10px 0; }
+  .facts b { font-family: "Bricolage Grotesque", sans-serif; font-size: 20px; }
+  .dl { font: 700 15px/1 "Atkinson Hyperlegible", sans-serif; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; padding: 11px 15px; cursor: pointer; margin-top: 18px; }
+
+
+  /* Model */
+  .model { padding: 8px 0 10px; }
+  .model-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 30px; align-items: start; margin-top: 22px; }
+  .controls { position: sticky; top: 12px; border: 2px solid var(--ink); border-radius: 14px; padding: 18px 18px 12px; background: var(--paper); }
+  .controls h3 { margin: 0 0 4px; font-size: 18px; }
+  .controls .grp + .grp { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 12px; }
+  .ctl { display: block; margin: 10px 0; font-size: 15px; }
+  .ctl .top { display: flex; justify-content: space-between; gap: 8px; }
+  .ctl output { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ctl input[type=range] { width: 100%; accent-color: var(--ink); margin: 6px 0 0; }
+  .ctl select { width: 100%; margin-top: 6px; font: 15px "Atkinson Hyperlegible", sans-serif; padding: 7px 8px; border: 1.5px solid var(--rule); border-radius: 8px; color: var(--ink); background: var(--paper); }
+  .ctl small { display: block; color: var(--ink-2); font-size: 13px; }
+  .row-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .btn { font: 700 14px/1 "Atkinson Hyperlegible", sans-serif; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+  .btn.solid { background: var(--ink); color: var(--paper); }
+  .ledger { width: 100%; border-collapse: collapse; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+  .ledger td { padding: 9px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .ledger td:last-child { white-space: nowrap; padding-left: 16px; text-align: right; font: 800 24px/1.1 "Bricolage Grotesque", sans-serif; }
+  .ledger td small { display: block; color: var(--ink-2); font-size: 14px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--ink); margin: 26px 0 16px; flex-wrap: wrap; }
+  .tabs button { font: 700 15px/1 "Atkinson Hyperlegible", sans-serif; color: var(--ink-2); background: none; border: 0; border-bottom: 4px solid transparent; padding: 10px 10px 9px; margin-bottom: -2px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--yolk); }
+  .panel[hidden] { display: none; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tbl th, .tbl td { padding: 8px 5px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+  .tbl th:first-child, .tbl td:first-child { text-align: left; }
+  .tbl thead th { font-size: 13px; color: var(--ink-2); font-weight: 700; }
+  .tbl tfoot td { font-weight: 700; border-top: 2px solid var(--ink); }
+  .scrollx { overflow-x: auto; }
+  .formula { font-size: 16px; margin: 6px 0; }
+  .formula b { font-family: "Bricolage Grotesque", sans-serif; }
+  pre.code { background: var(--ink); color: #f4f5fa; border-radius: 10px; padding: 16px 18px; overflow: auto; font: 13.5px/1.55 ui-monospace, Consolas, "Courier New", monospace; max-height: 520px; margin: 0; }
+  .note-s { font-size: 14px; color: var(--ink-2); }
+  @media (max-width: 860px) { .model-grid { grid-template-columns: 1fr; } .controls { position: static; } }
+
+  .method li { margin-bottom: 8px; }
+  footer { margin: 72px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+
+  @media (max-width: 820px) {
+    .hero-grid, .readout, .split { grid-template-columns: 1fr; gap: 26px; }
+    body { font-size: 17px; }
+    .lane { grid-template-columns: 108px 1fr 46px; gap: 8px; } .lane .name { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lane, .lane .bar { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wide hero-grid">
+    <div>
+      <h1>Maggi has the most fans. They eat the fewest noodles.</h1>
+      <p class="intro">I asked 100 people at UPES about the instant noodles they eat, from brand to bedtime. Count people and Maggi wins easily. Count packets and it comes third. Further down, a demand, pricing and inventory model turns the survey into a campus noodle business you can adjust.</p>
+      <p class="byline">By <a href="https://www.linkedin.com/in/kabeerdanish/" target="_blank" rel="noopener">Kabeer Danish</a>, BSc Economics and Finance (Hons.), UPES Dehradun. Survey run from 21 October to 2 November 2026.</p>
+    </div>
+    <div class="board" aria-live="polite">
+      <div class="toggle" role="group" aria-label="What to count">
+        <button type="button" data-mode="fans" aria-pressed="true">Count people</button>
+        <button type="button" data-mode="packets" aria-pressed="false">Count packets</button>
+      </div>
+      <div class="race" id="race"></div>
+      <p class="caption" id="raceCap"></p>
+    </div>
+  </div>
+</section>
+
+<main>
+<div class="col">
+  <h2>How I ran it</h2>
+  <p>I shared a short anonymous Google Form, the UPES Noodle Census, around the Bidholi and Kandoli campuses. Over twelve days it collected 100 responses: 50 hostellers, 41 day scholars and 9 faculty or staff. Students came from CS, Law, BCA, Economics and other courses.</p>
+  <p>The form asked about living arrangement, year, favourite brand, packets per week, monthly spend, toppings, late-night eating, what people do when their brand is sold out, taste rating and what matters most when choosing. 91 people said they eat instant noodles, so every brand figure on this page is out of those 91.</p>
+  <p>I cleaned and analysed the answers in Python on Google Colab, using pandas, NumPy, matplotlib and SciPy. The notebook is <a href="https://colab.research.google.com/drive/1_YLPD8UyUFdxuBcK1ag5MZA6Mw1pNrwB?usp=sharing" target="_blank" rel="noopener">public on Colab</a> if you want to check the working.</p>
+
+  <h2>Maggi is the brand people eat occasionally</h2>
+  <p>39 of the 91 eaters named Maggi as the brand they eat most often. But 23 of those 39 eat one packet a week or fewer. Fans of Top Ramen, Yippee and Wai Wai eat between four and four and a half packets a week, more than double the Maggi rate.</p>
+</div>
+<div class="wide">
+  <figure>
+    <svg class="chart" id="perFan" viewBox="0 0 900 270" role="img" aria-label="Average packets per week by favourite brand"></svg>
+    <figcaption>Average packets a week, by the brand each person eats most often. Weekly answers were given in ranges, so each range is counted at its midpoint (for example, 2&ndash;3 packets counts as 2.5).</figcaption>
+  </figure>
+</div>
+<div class="col">
+  <p>It shows up in spending too. The average Maggi fan spends about &#8377;137 a month on instant noodles. The average Top Ramen fan spends about &#8377;425. A Maggi fan also usually eats them plain (20 of 39), while Yippee and Wai Wai fans are the most likely to add cheese.</p>
+
+  <p class="pull">One in three eaters gets through nearly two-thirds of all the packets.</p>
+  <p>The 32 people who eat four or more packets a week account for 63% of weekly consumption. For anyone selling noodles on campus, they are the customers who matter, and they mostly are not Maggi buyers.</p>
+
+  <h2>Taste ratings do not explain how much people eat</h2>
+  <p>Everyone rated their favourite brand out of five. Top Ramen scored highest, at 4.4. Yippee scored lowest, at 3.6, yet its fans are among the heaviest eaters. When I asked Yippee fans what matters most when choosing, the most common answer was availability (8 of 16), not taste. They buy what is on the shelf.</p>
+</div>
+<div class="wide">
+  <figure>
+    <svg class="chart" id="tasteVol" viewBox="0 0 900 360" role="img" aria-label="Taste rating against packets per week for the four main brands"></svg>
+    <figcaption>Each circle is a brand, sized by how many people named it. Only brands with at least 14 fans are shown, because averages from 1 to 4 people are not meaningful.</figcaption>
+  </figure>
+</div>
+<div class="col">
+
+  <h2>Consumption rises with every year at university</h2>
+  <p>First-years who eat noodles average 1.3 packets a week. By fourth year it is 3.8. Staff, the smallest group, average the most of all. I cannot say why from this survey alone, but more independence and later nights are obvious candidates to test next.</p>
+</div>
+<div class="wide">
+  <figure>
+    <svg class="chart" id="byYear" viewBox="0 0 900 280" role="img" aria-label="Average packets per week by year of study"></svg>
+    <figcaption>Average packets a week among people who eat instant noodles. Number of people in each group shown under the label.</figcaption>
+  </figure>
+</div>
+<div class="col">
+
+  <h2>The 2 AM bowl is real, but it is not extra</h2>
+  <p>81% of eaters have instant noodles after 11 pm at least sometimes, and 15 say they often do. That was true for day scholars as much as hostellers. But late-night eaters do not eat more overall. People who never eat late average about the same number of packets as those who sometimes do. Late night is when people eat noodles, not a reason they eat more of them.</p>
+
+  <h2>Hostellers and day scholars pick slightly different brands</h2>
+  <p>Hostellers lean more towards Maggi and Yippee. Day scholars lean more towards Top Ramen and Wai Wai. The gap looks large on a chart, but a chi-square test on the four main brands gives p = 0.23, which means a difference this size could easily come from chance with this many people. I report it as a pattern worth checking with a bigger sample, not as a finding.</p>
+</div>
+<div class="wide">
+  <figure>
+    <svg class="chart" id="byGroup" viewBox="0 0 900 250" role="img" aria-label="Brand share among hostellers and day scholars"></svg>
+    <figcaption>Share of hosteller eaters (47) and day-scholar eaters (36) naming each brand as the one they eat most often. Chi-square test on the four main brands: &chi;&sup2; = 4.29, 3 degrees of freedom, p = 0.23.</figcaption>
+  </figure>
+</div>
+<div class="col">
+
+  <h2>When the shelf is empty, Maggi fans walk away</h2>
+  <p>I asked what people do when their favourite brand is sold out. Across all eaters, half switch to another brand and about a third wait or look elsewhere. Maggi fans were twice as likely as everyone else to simply skip noodles that day: 10 of 39, compared with 6 of 52.</p>
+</div>
+<div class="wide">
+  <figure>
+    <svg class="chart" id="stock" viewBox="0 0 900 190" role="img" aria-label="What people do when their brand is out of stock"></svg>
+    <figcaption>Response to a sold-out favourite brand, Maggi fans compared with fans of every other brand.</figcaption>
+  </figure>
+</div>
+<div class="col">
+
+  <h2>What a campus shop could do with this</h2>
+  <p>If I ran a hostel night canteen, I would take three things from this survey. The model below puts numbers on what that business could look like.</p>
+  <ul>
+    <li><strong>Stock by packets, not by popularity.</strong> Top Ramen, Yippee, Maggi and Wai Wai each account for roughly a fifth to a quarter of weekly packets. Giving Maggi most of the shelf because it is the best-known name would short the brands that heavy eaters actually buy.</li>
+    <li><strong>Never let Yippee run out.</strong> Its fans choose mostly on availability, so an empty Yippee slot is the easiest way to hand a regular customer to someone else.</li>
+    <li><strong>Treat Maggi as the easy add-on.</strong> Its fans buy rarely and walk away when it is missing, which suggests impulse purchases. It belongs near the till, not as the core of the order.</li>
+  </ul>
+</div>
+
+
+<section class="model" id="model">
+  <div class="wide" style="max-width:1140px">
+    <h2>From survey to business model</h2>
+    <p style="max-width:66ch">The survey tells you how much people eat. The model below turns that into what a campus noodle business would sell, earn and need to keep in stock. It scales the survey's average consumption per hosteller and per day scholar up to a campus population, applies a price response, then works out the monthly P&amp;L and the stock policy for two outlets: hostel night kiosks for hostellers and the central food court for day scholars. Change any input and everything recalculates.</p>
+    <div class="model-grid">
+      <form class="controls" id="ctl" onsubmit="return false">
+        <h3>Inputs</h3>
+        <div class="grp">
+          <label class="ctl"><span class="top"><span>Hostellers on campus</span><output id="o_hostel"></output></span><input type="range" id="hostel" min="0" max="15000" step="500" value="6000"></label>
+          <label class="ctl"><span class="top"><span>Day scholars on campus</span><output id="o_day"></output></span><input type="range" id="day" min="0" max="15000" step="500" value="4000"></label>
+          <small>Population is an assumption. Consumption per person comes from the survey.</small>
+        </div>
+        <div class="grp">
+          <label class="ctl"><span class="top"><span>Price per packet</span><output id="o_price"></output></span><input type="range" id="price" min="10" max="40" step="1" value="20"></label>
+          <label class="ctl"><span class="top"><span>Cost of goods</span><output id="o_cogs"></output></span><input type="range" id="cogs" min="30" max="90" step="1" value="60"></label>
+          <label class="ctl"><span class="top"><span>Operating costs</span><output id="o_opex"></output></span><input type="range" id="opex" min="0" max="40" step="1" value="20"></label>
+          <label class="ctl"><span class="top"><span>Price elasticity of demand</span><output id="o_ped"></output></span><input type="range" id="ped" min="-2" max="-0.1" step="0.05" value="-0.85"></label>
+          <small>Cost and operating figures are shares of revenue. Elasticity is assumed, not measured.</small>
+        </div>
+        <div class="grp">
+          <label class="ctl"><span class="top"><span>Cost per order (S)</span><output id="o_s"></output></span><input type="range" id="s" min="100" max="2000" step="50" value="500"></label>
+          <label class="ctl"><span class="top"><span>Holding cost per packet a year (H)</span><output id="o_h"></output></span><input type="range" id="h" min="1" max="20" step="0.5" value="5"></label>
+          <label class="ctl"><span class="top"><span>Kiosk supplier lead time</span><output id="o_ltk"></output></span><input type="range" id="ltk" min="1" max="7" step="1" value="2"></label>
+          <label class="ctl"><span class="top"><span>Food court supplier lead time</span><output id="o_ltf"></output></span><input type="range" id="ltf" min="1" max="7" step="1" value="3"></label>
+          <label class="ctl"><span>Service level</span>
+            <select id="z"><option value="1.28">90% (Z = 1.28)</option><option value="1.65" selected>95% (Z = 1.65)</option><option value="2.33">99% (Z = 2.33)</option></select></label>
+          <small>Daily demand variation is set at 150 packets for the kiosks and 120 for the food court.</small>
+        </div>
+        <div class="row-btns">
+          <button type="button" class="btn" id="reset">Reset to defaults</button>
+          <button type="button" class="btn solid" id="sumcsv">Download summary (CSV)</button>
+        </div>
+      </form>
+
+      <div>
+        <table class="ledger" aria-live="polite">
+          <tr><td>Packets sold a month<small id="l_split"></small></td><td id="l_dem"></td></tr>
+          <tr><td>Revenue a month<small id="l_ann"></small></td><td id="l_rev"></td></tr>
+          <tr><td>EBITDA a month<small id="l_marg"></small></td><td id="l_ebitda"></td></tr>
+          <tr><td>Hostel kiosks: order quantity and reorder point<small>Order this many packets each time stock falls to the reorder point</small></td><td id="l_eoq"></td></tr>
+        </table>
+
+        <div class="tabs" role="tablist" aria-label="Model detail">
+          <button role="tab" aria-selected="true" aria-controls="p_price" id="t_price">Price and demand</button>
+          <button role="tab" aria-selected="false" aria-controls="p_inv" id="t_inv">Inventory</button>
+          <button role="tab" aria-selected="false" aria-controls="p_pnl" id="t_pnl">12-month P&amp;L</button>
+          <button role="tab" aria-selected="false" aria-controls="p_py" id="t_py">Python code</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p_price" aria-labelledby="t_price">
+          <svg class="chart" id="elastic" viewBox="0 0 640 330" role="img" aria-label="Monthly revenue and demand at prices from 10 to 40 rupees"></svg>
+          <p class="note-s">Revenue (solid) and packets sold (dashed) at each price, each line on its own scale. The yellow line is your current price.</p>
+          <p class="note-s" id="elasticNote"></p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p_inv" aria-labelledby="t_inv" hidden>
+          <p class="formula"><b>EOQ</b> = &radic;(2 &times; D &times; S &divide; H), the batch size that balances ordering costs against holding costs.</p>
+          <p class="formula"><b>Safety stock</b> = Z &times; &sigma;<sub>daily</sub> &times; &radic;(lead time), a buffer against demand swings while waiting for delivery.</p>
+          <p class="formula"><b>Reorder point</b> = daily demand &times; lead time + safety stock, the stock level that triggers a new order.</p>
+          <div class="scrollx"><table class="tbl" id="invTbl"></table></div>
+          <h3 style="font-size:18px">Yearly running cost of each outlet's stock</h3>
+          <div class="scrollx"><table class="tbl" id="logTbl"></table></div>
+          <p class="note-s">Average stock is half an order plus safety stock. Daily demand assumes a 30-day month.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p_pnl" aria-labelledby="t_pnl" hidden>
+          <div class="scrollx"><table class="tbl" id="pnlTbl"></table></div>
+          <div class="row-btns"><button type="button" class="btn" id="pnlcsv">Download P&amp;L (CSV)</button></div>
+          <p class="note-s">Every month is the same because the model has no seasonality. In reality sales would drop sharply in the summer and winter breaks, which is the first thing I would add.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p_py" aria-labelledby="t_py" hidden>
+          <p class="note-s">The same model in Python, based on the script in my Colab notebook. It reads the Google Form export and needs pandas, NumPy and matplotlib.</p>
+          <pre class="code" id="pycode"></pre>
+          <div class="row-btns"><button type="button" class="btn" id="copypy">Copy code</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="explore">
+  <div class="wide">
+    <h2>Try the data yourself</h2>
+    <p style="max-width:62ch">These are the 100 real responses, without timestamps or gender. Pick a group and the numbers below recalculate.</p>
+    <div class="filters">
+      <fieldset><legend>Who</legend><div class="chips" id="fWho"></div></fieldset>
+      <fieldset><legend>Year of study</legend><div class="chips" id="fYear"></div></fieldset>
+    </div>
+    <div class="readout">
+      <div>
+        <svg class="chart" id="exBrands" viewBox="0 0 560 250" role="img" aria-label="Weekly packets by brand for the selected group"></svg>
+        <p class="note" id="exNote" style="font-size:15px;color:var(--ink-2);margin-top:8px"></p>
+      </div>
+      <div>
+        <ul class="facts" id="exFacts"></ul>
+        <button type="button" class="dl" id="dl">Download the 100 responses (CSV)</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="col">
+  <h2>What this survey cannot tell you</h2>
+  <ul class="method">
+    <li>The sample is people who chose to answer a form shared on campus. It is not a random sample of UPES.</li>
+    <li>Packets and spending were given in ranges and from memory, so every average is approximate.</li>
+    <li>Brand figures use the brand each person eats most often. Someone who eats Maggi and Yippee equally had to pick one.</li>
+    <li>The staff group has only 9 people, and small brands have 1 to 4 fans each, so their numbers are shown but not interpreted.</li>
+    <li>Nine people said they do not eat instant noodles. They are left out of every brand and consumption figure.</li>
+  </ul>
+  <p>Next, I would like to repeat the census with a few hundred responses, ask about price directly so that price sensitivity can be measured rather than guessed, and compare it with a week of real sales from one campus shop.</p>
+
+  <footer>
+    Survey design, data collection, analysis and this page by <a href="https://www.linkedin.com/in/kabeerdanish/" target="_blank" rel="noopener">Kabeer Danish</a>. Analysis notebook on <a href="https://colab.research.google.com/drive/1_YLPD8UyUFdxuBcK1ag5MZA6Mw1pNrwB?usp=sharing" target="_blank" rel="noopener">Google Colab</a>. Questions and feedback are welcome on LinkedIn.
+  </footer>
+</div>
+</main>
+
+<script>
+var ROWS = [["H",2,1,"M","2-3","100-300",2,"wt",3,"Taste","Plain"],["D",1,1,"M","0-1","Under 100",1,"sk",5,"Habit","With cheese"],["D",4,1,"M","3-4","300-500",1,"wt",5,"Taste","Plain"],["D",2,1,"C","0-1","100-300",1,"wt",5,"Habit","Plain"],["D",3,1,"M","0-1","Under 100",0,"wt",1,"Taste","Plain"],["H",1,1,"M","0-1","Under 100",2,"sk",5,"Taste","Plain"],["D",1,1,"T","0-1","100-300",1,"wt",5,"Taste","With Vegetable"],["H",2,1,"M","0-1","Under 100",1,"sw",5,"Taste","Plain"],["D",2,1,"M","0-1","Under 100",0,"sw",4,"Quantity","With Egg"],["D",1,1,"W","0-1","Under 100",0,"sw",4,"Taste","Plain"],["D",1,1,"K","0-1","100-300",1,"wt",1,"Taste","With cheese"],["D",4,1,"M","0-1","Under 100",0,"sk",4,"Taste","Plain"],["D",1,1,"M","0-1","Under 100",1,"wt",3,"Habit","With Vegetable"],["D",2,1,"M","0-1","Under 100",1,"sw",4,"Taste","Plain"],["H",3,1,"M","0-1","Under 100",1,"sw",4,"Taste","With Vegetable"],["H",2,1,"M","0-1","Under 100",1,"wt",4,"Taste","Plain"],["H",1,1,"M","0-1","Under 100",2,"wt",5,"Taste","With cheese"],["H",2,1,"M","2-3","100-300",1,"sw",2,"Price","With Vegetable"],["H",1,1,"M","0-1","Under 100",1,"sk",3,"Taste","With Egg"],["D",2,1,"K","0-1","100-300",1,"sw",5,"Taste","Plain"],["D",3,1,"M","2-3","100-300",1,"sw",5,"Price","Plain"],["S",0,1,"M","0-1","Under 100",1,"sw",5,"Taste","With Vegetable"],["D",1,1,"K","0-1","Above 500",1,"wt",5,"Taste","Others"],["H",2,1,"K","2-3","100-300",2,"sw",4,"Taste","Plain"],["H",2,1,"M","3-4","100-300",1,"sw",4,"Taste","Plain"],["H",1,1,"M","2-3","300-500",2,"wt",5,"Taste","Plain"],["D",1,1,"M","0-1","Under 100",1,"sw",3,"Taste","Plain"],["D",3,1,"M","2-3","Under 100",1,"wt",5,"Taste","Plain"],["D",2,1,"M","0-1","Under 100",0,"sw",4,"Price","Others"],["H",2,1,"X","2-3","300-500",1,"sw",5,"Taste","With Egg"],["H",2,1,"Y","2-3","Under 100",1,"sw",4,"Taste","With Egg"],["H",2,1,"M","0-1","Under 100",1,"wt",4,"Taste","Plain"],["D",3,1,"Y","2-3","100-300",1,"sw",2,"Price","Plain"],["H",4,1,"Y","2-3","Under 100",1,"wt",4,"Availability","Plain"],["H",2,1,"M","0-1","Under 100",1,"sk",3,"Price","With Vegetable"],["H",2,1,"M","0-1","Under 100",1,"sk",3,"Price","With cheese"],["H",2,1,"M","2-3","100-300",1,"sk",4,"Price","With Vegetable"],["H",2,1,"Y","5-6","Above 500",1,"sw",1,"Taste","With cheese"],["D",2,0,"M","0-1","Under 100",0,"sk",3,"Habit","Plain"],["H",1,1,"M","0-1","Under 100",1,"sw",4,"Taste","Plain"],["H",2,1,"M","0-1","Under 100",2,"sw",4,"Taste","Plain"],["H",2,1,"M","2-3","Under 100",1,"sw",4,"Taste","Plain"],["D",1,1,"M","0-1","Under 100",1,"wt",3,"Price","With Vegetable"],["D",2,1,"M","2-3","Under 100",0,"sw",5,"Taste","With Egg"],["D",3,1,"T","4-5","300-500",1,"wt",5,"Habit","With Vegetable"],["H",4,1,"W","3-4","100-300",1,"sk",5,"Taste","With cheese"],["D",2,1,"T","6 or More","Above 500",1,"wt",5,"Quantity","With cheese"],["D",3,1,"Y","3-4","100-300",1,"sw",5,"Availability","With Egg"],["S",0,1,"T","4-5","300-500",1,"sw",5,"Availability","Others"],["S",0,1,"W","5-6","300-500",1,"wt",5,"Taste","With Vegetable"],["H",2,1,"Y","6 or More","300-500",2,"wt",3,"Availability","With cheese"],["H",2,0,"N","0-1","Under 100",0,"sk",2,"Habit","Plain"],["S",0,1,"Y","3-4","100-300",1,"sk",3,"Availability","With Vegetable"],["D",3,0,"W","4-5","100-300",0,"wt",4,"Price","With Vegetable"],["H",1,0,"M","2-3","100-300",1,"wt",3,"Availability","With Egg"],["H",3,0,"Y","5-6","100-300",2,"wt",4,"Habit","Others"],["H",1,1,"M","0-1","Under 100",0,"sw",5,"Taste","Plain"],["D",3,0,"M","0-1","Under 100",0,"sw",4,"Availability","Plain"],["H",3,1,"T","4-5","300-500",0,"wt",5,"Quantity","Plain"],["S",0,0,"M","0-1","Under 100",0,"sw",5,"Quantity","Plain"],["H",3,1,"Y","5-6","Above 500",1,"sk",5,"Quantity","With cheese"],["D",2,1,"W","4-5","300-500",1,"sw",3,"Availability","With cheese"],["D",2,1,"T","4-5","300-500",1,"sw",5,"Habit","With cheese"],["D",4,1,"W","4-5","100-300",2,"sw",4,"Availability","Others"],["H",3,1,"Y","3-4","100-300",1,"sw",3,"Availability","With Egg"],["H",3,1,"W","3-4","300-500",1,"wt",4,"Habit","With Egg"],["H",3,1,"M","4-5","300-500",0,"wt",5,"Habit","With Egg"],["H",1,1,"M","4-5","Under 100",1,"wt",4,"Price","Plain"],["H",2,1,"Y","3-4","300-500",1,"wt",2,"Price","With Egg"],["D",4,1,"T","4-5","300-500",1,"wt",2,"Price","With Egg"],["H",2,1,"W","3-4","100-300",1,"sk",4,"Availability","With cheese"],["H",2,1,"Y","3-4","100-300",1,"sw",4,"Taste","With cheese"],["H",3,1,"W","5-6","300-500",1,"sw",3,"Availability","With Egg"],["D",1,1,"T","4-5","300-500",1,"sw",3,"Taste","With cheese"],["H",4,1,"T","3-4","300-500",0,"sk",4,"Availability","Plain"],["H",2,1,"T","4-5","300-500",0,"wt",4,"Taste","With Vegetable"],["D",4,1,"W","5-6","300-500",2,"wt",5,"Habit","With cheese"],["H",2,1,"T","3-4","100-300",0,"sw",4,"Taste","With Vegetable"],["D",3,1,"Y","4-5","300-500",1,"wt",4,"Availability","With cheese"],["H",4,1,"T","4-5","Above 500",0,"sw",5,"Quantity","With Egg"],["S",0,1,"M","4-5","Above 500",1,"sk",5,"Availability","With Vegetable"],["S",0,1,"Y","5-6","300-500",1,"sw",5,"Taste","With cheese"],["D",2,1,"T","5-6","Above 500",1,"sw",5,"Taste","With cheese"],["H",3,1,"M","4-5","300-500",0,"sk",5,"Availability","Others"],["D",1,1,"T","3-4","300-500",2,"wt",4,"Taste","Plain"],["D",2,0,"M","0-1","Under 100",0,"sw",5,"Taste","With Vegetable"],["H",4,1,"Y","6 or More","Above 500",2,"wt",5,"Availability","With cheese"],["D",4,1,"M","0-1","Under 100",2,"sw",5,"Taste","Plain"],["D",2,1,"W","0-1","Under 100",2,"sw",5,"Taste","Plain"],["H",2,1,"M","2-3","100-300",1,"sk",4,"Taste","With Vegetable"],["H",1,1,"Y","2-3","100-300",1,"sw",4,"Taste","With cheese"],["H",2,1,"W","2-3","100-300",0,"sw",2,"Taste","With Egg"],["D",3,1,"W","5-6","Above 500",1,"sw",4,"Habit","With cheese"],["D",3,0,"W","0-1","Under 100",0,"sk",5,"Taste","Plain"],["H",2,1,"T","6 or More","300-500",0,"sw",5,"Habit","With cheese"],["S",0,1,"Y","6 or More","Above 500",2,"sk",4,"Availability","Others"],["H",2,1,"M","6 or More","Above 500",1,"sw",5,"Taste","With Egg"],["D",4,1,"W","5-6","300-500",0,"wt",5,"Taste","Others"],["S",0,1,"W","5-6","Above 500",2,"sw",4,"Habit","Others"],["H",3,1,"T","5-6","Above 500",1,"wt",5,"Quantity","Plain"]];
+// [group, year, eats, brand, packets, spend, late(0 never/1 sometimes/2 often), stockout, taste, driver, style]
+var PK = {"0-1":0.5,"2-3":2.5,"3-4":3.5,"4-5":4.5,"5-6":5.5,"6 or More":7};
+var SP = {"Under 100":50,"100-300":200,"300-500":400,"Above 500":600};
+var BRANDS = [
+  {k:"M", name:"Maggi", c:"var(--maggi)"},
+  {k:"T", name:"Top Ramen", c:"var(--ramen)"},
+  {k:"Y", name:"Yippee", c:"var(--yippee)"},
+  {k:"W", name:"Wai Wai", c:"var(--waiwai)"},
+  {k:"K", name:"Shin / Buldak", c:"var(--korean)"},
+  {k:"C", name:"Ching's", c:"var(--other)"}
+];
+var NS = "http://www.w3.org/2000/svg";
+var eaters = ROWS.filter(function (r) { return r[2] === 1; });
+
+function el(tag, attrs, text) {
+  var e = document.createElementNS(NS, tag);
+  for (var a in attrs) e.setAttribute(a, attrs[a]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function stats(rows) {
+  var out = {};
+  BRANDS.forEach(function (b) {
+    var g = rows.filter(function (r) { return r[3] === b.k; });
+    var pk = g.reduce(function (s, r) { return s + PK[r[4]]; }, 0);
+    out[b.k] = { fans: g.length, packets: pk, per: g.length ? pk / g.length : 0,
+      taste: g.length ? g.reduce(function (s, r) { return s + r[8]; }, 0) / g.length : 0 };
+  });
+  return out;
+}
+function fmt1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+var ALL = stats(eaters);
+
+/* ---------- Hero race ---------- */
+(function () {
+  var race = document.getElementById("race"), cap = document.getElementById("raceCap");
+  var lanes = {};
+  BRANDS.forEach(function (b) {
+    var lane = document.createElement("div"); lane.className = "lane";
+    lane.innerHTML = '<span class="name">' + b.name + '</span><span><span class="bar" style="display:block;background:' + b.c + ';width:0"></span></span><span class="num"></span>';
+    race.appendChild(lane); lanes[b.k] = lane;
+  });
+  var totalFans = eaters.length;
+  var totalPk = BRANDS.reduce(function (s, b) { return s + ALL[b.k].packets; }, 0);
+  var caps = {
+    fans: "Share of the 91 eaters who named each brand as the one they eat most often. One person named a mix of brands.",
+    packets: "Share of all packets eaten in a typical week, worked out from how many packets each brand's fans say they eat."
+  };
+  function show(mode) {
+    var vals = BRANDS.map(function (b) {
+      var v = mode === "fans" ? ALL[b.k].fans / totalFans : ALL[b.k].packets / totalPk;
+      return { b: b, v: v };
+    }).sort(function (a, z) { return z.v - a.v; });
+    var max = vals[0].v;
+    vals.forEach(function (o, i) {
+      var lane = lanes[o.b.k];
+      lane.style.transform = "translateY(" + (i * 42) + "px)";
+      lane.querySelector(".bar").style.width = (o.v / max * 100) + "%";
+      lane.querySelector(".num").textContent = o.v > 0 && o.v < 0.005 ? "<1%" : Math.round(o.v * 100) + "%";
+    });
+    cap.textContent = caps[mode];
+    document.querySelectorAll(".toggle button").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.mode === mode ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".toggle button").forEach(function (btn) {
+    btn.addEventListener("click", function () { show(btn.dataset.mode); });
+  });
+  show("fans");
+})();
+
+/* ---------- Packets per fan ---------- */
+(function () {
+  var svg = document.getElementById("perFan");
+  var main = BRANDS.slice(0, 4), left = 150, w = 640, y0 = 24, gap = 58, max = 5;
+  for (var t = 0; t <= max; t++) {
+    var x = left + t / max * w;
+    svg.appendChild(el("line", {x1:x, x2:x, y1:10, y2:y0 + gap * 4 - 18, stroke:"#dfe2ec"}));
+    svg.appendChild(el("text", {x:x, y:y0 + gap * 4, "text-anchor":"middle", "font-size":14, fill:"#4a5070"}, t));
+  }
+  svg.appendChild(el("text", {x:left + w, y:y0 + gap * 4 + 22, "text-anchor":"end", "font-size":14}, "packets a week"));
+  main.forEach(function (b, i) {
+    var s = ALL[b.k], y = y0 + i * gap;
+    svg.appendChild(el("text", {x:left - 14, y:y + 18, "text-anchor":"end", "font-size":17, "font-weight":700}, b.name));
+    svg.appendChild(el("rect", {x:left, y:y, width:s.per / max * w, height:26, rx:4, fill:b.c}));
+    svg.appendChild(el("text", {x:left + s.per / max * w + 10, y:y + 18, "font-size":16, "font-weight":700}, fmt1(s.per)));
+  });
+  var ym = y0 + 13, xm = left + ALL.M.per / max * w;
+  svg.appendChild(el("text", {x:xm + 54, y:ym + 5, "font-size":15, fill:"#4a5070"}, "23 of 39 Maggi fans eat one packet or fewer"));
+})();
+
+/* ---------- Taste vs volume ---------- */
+(function () {
+  var svg = document.getElementById("tasteVol");
+  var L = 80, R = 860, T = 20, B = 300, xmin = 3.4, xmax = 4.6, ymin = 1, ymax = 5;
+  function X(v) { return L + (v - xmin) / (xmax - xmin) * (R - L); }
+  function Y(v) { return B - (v - ymin) / (ymax - ymin) * (B - T); }
+  [3.4, 3.6, 3.8, 4.0, 4.2, 4.4, 4.6].forEach(function (v) {
+    svg.appendChild(el("line", {x1:X(v), x2:X(v), y1:T, y2:B, stroke:"#dfe2ec"}));
+    svg.appendChild(el("text", {x:X(v), y:B + 22, "text-anchor":"middle", "font-size":14, fill:"#4a5070"}, v.toFixed(1)));
+  });
+  [1, 2, 3, 4, 5].forEach(function (v) {
+    svg.appendChild(el("line", {x1:L, x2:R, y1:Y(v), y2:Y(v), stroke:"#dfe2ec"}));
+    svg.appendChild(el("text", {x:L - 12, y:Y(v) + 5, "text-anchor":"end", "font-size":14, fill:"#4a5070"}, v));
+  });
+  svg.appendChild(el("text", {x:R, y:B + 46, "text-anchor":"end", "font-size":14}, "average taste rating out of 5"));
+  svg.appendChild(el("text", {x:L, y:T - 8, "font-size":14}, "packets a week"));
+  var off = {M:[26, -6], T:[-26, -34], Y:[24, -16], W:[-22, 30]};
+  BRANDS.slice(0, 4).forEach(function (b) {
+    var s = ALL[b.k], cx = X(s.taste), cy = Y(s.per), r = 8 + Math.sqrt(s.fans) * 3.4;
+    svg.appendChild(el("circle", {cx:cx, cy:cy, r:r, fill:b.c, "fill-opacity":0.85, stroke:"#fff", "stroke-width":2}));
+    var o = off[b.k];
+    var anchor = o[0] < 0 ? "end" : "start";
+    svg.appendChild(el("text", {x:cx + o[0], y:cy + o[1], "font-size":16, "font-weight":700, "text-anchor":anchor}, b.name));
+    svg.appendChild(el("text", {x:cx + o[0], y:cy + o[1] + 18, "font-size":14, fill:"#4a5070", "text-anchor":anchor},
+      "rated " + fmt1(s.taste) + ", " + fmt1(s.per) + " packets a week"));
+  });
+})();
+
+/* ---------- By year ---------- */
+(function () {
+  var svg = document.getElementById("byYear");
+  var groups = [["1st year", function (r) { return r[1] === 1; }], ["2nd year", function (r) { return r[1] === 2; }],
+    ["3rd year", function (r) { return r[1] === 3; }], ["4th year", function (r) { return r[1] === 4; }],
+    ["Staff", function (r) { return r[0] === "S"; }]];
+  var L = 90, R = 860, T = 20, B = 200, max = 5;
+  function Y(v) { return B - v / max * (B - T); }
+  for (var t = 0; t <= max; t++) {
+    svg.appendChild(el("line", {x1:L, x2:R, y1:Y(t), y2:Y(t), stroke:"#dfe2ec"}));
+    svg.appendChild(el("text", {x:L - 12, y:Y(t) + 5, "text-anchor":"end", "font-size":14, fill:"#4a5070"}, t));
+  }
+  var pts = groups.map(function (g, i) {
+    var rows = eaters.filter(g[1]);
+    var avg = rows.reduce(function (s, r) { return s + PK[r[4]]; }, 0) / rows.length;
+    return { x: L + 60 + i * ((R - L - 120) / 4), y: Y(avg), avg: avg, n: rows.length, label: g[0] };
+  });
+  var d = pts.slice(0, 4).map(function (p, i) { return (i ? "L" : "M") + p.x + " " + p.y; }).join(" ");
+  svg.appendChild(el("path", {d:d, fill:"none", stroke:"#1e2340", "stroke-width":3}));
+  pts.forEach(function (p, i) {
+    var staff = i === 4;
+    svg.appendChild(el("circle", {cx:p.x, cy:p.y, r:9, fill: staff ? "#fff" : "#ffcf33", stroke:"#1e2340", "stroke-width":3}));
+    svg.appendChild(el("text", {x:p.x, y:p.y - 18, "text-anchor":"middle", "font-size":17, "font-weight":700}, fmt1(p.avg)));
+    svg.appendChild(el("text", {x:p.x, y:B + 30, "text-anchor":"middle", "font-size":16, "font-weight":700}, p.label));
+    svg.appendChild(el("text", {x:p.x, y:B + 50, "text-anchor":"middle", "font-size":14, fill:"#4a5070"}, p.n + " people"));
+  });
+  svg.appendChild(el("text", {x:L, y:T - 6, "font-size":14}, "packets a week"));
+})();
+
+/* ---------- By group ---------- */
+(function () {
+  var svg = document.getElementById("byGroup");
+  var H = eaters.filter(function (r) { return r[0] === "H"; }), D = eaters.filter(function (r) { return r[0] === "D"; });
+  var L = 150, w = 600, y0 = 14, gap = 54, max = 0.5;
+  function share(rows, k) { return rows.filter(function (r) { return r[3] === k; }).length / rows.length; }
+  BRANDS.slice(0, 4).forEach(function (b, i) {
+    var y = y0 + i * gap, h = share(H, b.k), d = share(D, b.k);
+    svg.appendChild(el("text", {x:L - 14, y:y + 24, "text-anchor":"end", "font-size":17, "font-weight":700}, b.name));
+    svg.appendChild(el("rect", {x:L, y:y, width:h / max * w, height:18, rx:3, fill:b.c}));
+    svg.appendChild(el("rect", {x:L, y:y + 21, width:d / max * w, height:18, rx:3, fill:b.c, "fill-opacity":0.35}));
+    svg.appendChild(el("text", {x:L + h / max * w + 8, y:y + 14, "font-size":14}, Math.round(h * 100) + "% of hostellers"));
+    svg.appendChild(el("text", {x:L + d / max * w + 8, y:y + 35, "font-size":14, fill:"#4a5070"}, Math.round(d * 100) + "% of day scholars"));
+  });
+})();
+
+/* ---------- Stock-out ---------- */
+(function () {
+  var svg = document.getElementById("stock");
+  var groups = [["Maggi fans (39)", eaters.filter(function (r) { return r[3] === "M"; })],
+                ["Everyone else (52)", eaters.filter(function (r) { return r[3] !== "M"; })]];
+  var parts = [["sw", "Switch brand", "#9aa0b4"], ["wt", "Wait or look elsewhere", "#c9cddb"], ["sk", "Skip noodles", "#e23d28"]];
+  var L = 190, w = 660;
+  groups.forEach(function (g, i) {
+    var y = 30 + i * 70, x = L;
+    svg.appendChild(el("text", {x:L - 14, y:y + 24, "text-anchor":"end", "font-size":17, "font-weight":700}, g[0]));
+    parts.forEach(function (p) {
+      var n = g[1].filter(function (r) { return r[7] === p[0]; }).length, f = n / g[1].length;
+      svg.appendChild(el("rect", {x:x, y:y, width:f * w, height:36, fill:p[2]}));
+      svg.appendChild(el("text", {x:x + 10, y:y + 24, "font-size":15, "font-weight":700, fill: p[0] === "sk" ? "#fff" : "#1e2340"}, Math.round(f * 100) + "%"));
+      if (i === 0) svg.appendChild(el("text", {x:x, y:y - 10, "font-size":14, fill:"#4a5070"}, p[1]));
+      x += f * w;
+    });
+  });
+})();
+
+/* ---------- Explorer ---------- */
+(function () {
+  var who = "all", year = 0;
+  var whoOpts = [["all", "Everyone"], ["H", "Hostellers"], ["D", "Day scholars"], ["S", "Staff"]];
+  var yearOpts = [[0, "Any"], [1, "1st"], [2, "2nd"], [3, "3rd"], [4, "4th"]];
+  function chips(id, opts, get, set) {
+    var box = document.getElementById(id);
+    opts.forEach(function (o) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = o[1];
+      b.addEventListener("click", function () { set(o[0]); render(); });
+      box.appendChild(b); o.btn = b;
+    });
+    return function () { opts.forEach(function (o) { o.btn.setAttribute("aria-pressed", get() === o[0] ? "true" : "false"); }); };
+  }
+  var syncWho = chips("fWho", whoOpts, function () { return who; }, function (v) { who = v; if (v === "S") year = 0; });
+  var syncYear = chips("fYear", yearOpts, function () { return year; }, function (v) { year = v; if (v && who === "S") who = "all"; });
+
+  function render() {
+    syncWho(); syncYear();
+    var rows = ROWS.filter(function (r) { return (who === "all" || r[0] === who) && (!year || r[1] === year); });
+    var e = rows.filter(function (r) { return r[2] === 1; });
+    var svg = document.getElementById("exBrands"); svg.innerHTML = "";
+    var facts = document.getElementById("exFacts"), note = document.getElementById("exNote");
+    if (!e.length) { facts.innerHTML = "<li>No one in this group eats instant noodles.</li>"; note.textContent = ""; return; }
+    var s = stats(e), tot = BRANDS.reduce(function (a, b) { return a + s[b.k].packets; }, 0);
+    var max = Math.max.apply(null, BRANDS.map(function (b) { return s[b.k].packets; })) || 1;
+    svg.appendChild(el("text", {x:0, y:14, "font-size":14, fill:"#4a5070"}, "Share of weekly packets, and number of fans"));
+    BRANDS.forEach(function (b, i) {
+      var y = 32 + i * 36, v = s[b.k];
+      svg.appendChild(el("text", {x:110, y:y + 17, "text-anchor":"end", "font-size":15, "font-weight":700}, b.name));
+      svg.appendChild(el("rect", {x:122, y:y + 2, width:Math.max(v.packets / max * 330, v.packets ? 3 : 0), height:20, rx:3, fill:b.c}));
+      svg.appendChild(el("text", {x:122 + v.packets / max * 330 + 8, y:y + 17, "font-size":14}, Math.round(v.packets / tot * 100) + "%  (" + v.fans + ")"));
+    });
+    var avg = e.reduce(function (a, r) { return a + PK[r[4]]; }, 0) / e.length;
+    var spend = e.reduce(function (a, r) { return a + SP[r[5]]; }, 0) / e.length;
+    var late = e.filter(function (r) { return r[6] > 0; }).length / e.length;
+    var skip = e.filter(function (r) { return r[7] === "sk"; }).length / e.length;
+    var top = BRANDS.slice().sort(function (a, b) { return s[b.k].fans - s[a.k].fans; })[0];
+    facts.innerHTML =
+      "<li><span>People in this group</span><b>" + rows.length + "</b></li>" +
+      "<li><span>Eat instant noodles</span><b>" + e.length + "</b></li>" +
+      "<li><span>Packets a week, on average</span><b>" + fmt1(avg) + "</b></li>" +
+      "<li><span>Monthly spend, on average</span><b>&#8377;" + Math.round(spend) + "</b></li>" +
+      "<li><span>Eat after 11 pm at least sometimes</span><b>" + Math.round(late * 100) + "%</b></li>" +
+      "<li><span>Skip noodles if their brand is out</span><b>" + Math.round(skip * 100) + "%</b></li>" +
+      "<li><span>Most-named brand</span><b>" + top.name + "</b></li>";
+    note.textContent = e.length < 15 ? "This group is small (" + e.length + " eaters), so treat these numbers with caution." : "";
+  }
+  render();
+
+  document.getElementById("dl").addEventListener("click", function () {
+    var G = {H:"Hosteller", D:"Day scholar", S:"Faculty/staff"}, B = {M:"Maggi", T:"Top Ramen", Y:"Yippee", W:"Wai Wai", K:"Shin/Buldak", C:"Ching's", X:"Mixed", N:"None"};
+    var LT = ["Never", "Sometimes", "Often"], SO = {sw:"Switch to another brand", wt:"Wait or look elsewhere", sk:"Skip noodles"};
+    var lines = ["group,year,eats_noodles,brand_most_often,packets_per_week,monthly_spend_inr,late_night,if_out_of_stock,taste_rating,main_reason,usually_eaten"];
+    ROWS.forEach(function (r) {
+      lines.push([G[r[0]], r[1] || "n/a", r[2] ? "Yes" : "No", B[r[3]], r[4], r[5], LT[r[6]], SO[r[7]], r[8], r[9], r[10]]
+        .map(function (v) { v = String(v); return /[,"]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","));
+    });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
+    a.download = "upes-noodle-census-responses.csv"; document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+
+/* ---------- Business model ---------- */
+(function () {
+  var PY = "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# UPES noodle campus demand and supply chain model\n\n# 1. Data preprocessing\ndef load_and_preprocess(file_path):\n    df = pd.read_excel(file_path)\n    df.columns = [c.strip() for c in df.columns]\n    packets_map = {'0-1': 0.5, '2-3': 2.5, '3-4': 3.5, '4-5': 4.5, '5-6': 5.5, '6 or More': 7.0}\n    spend_map = {'Under 100': 75.0, '100-300': 200.0, '300-500': 400.0, 'Above 500': 600.0}\n    df['weekly_packets'] = df['How many packets do you eat per week?'].map(packets_map).fillna(0)\n    df['monthly_spend_inr'] = df['How much do you spend on instant noodles per month in rupees?'].map(spend_map).fillna(0)\n    df['monthly_packets'] = df['weekly_packets'] * 4.33\n    return df\n\n# 2. Consumer demand and price elasticity\nclass CampusDemandModel:\n    def __init__(self, df, hostel_pop=6000, day_pop=4000):\n        self.df = df\n        self.hostel_pop = hostel_pop\n        self.day_pop = day_pop\n\n    def calculate_base_demand(self):\n        group = self.df['Are you a hosteller or a day scholar?']\n        hostel_df = self.df[group == 'Hosteller']\n        day_df = self.df[group == 'Day scholar']\n        avg_h = hostel_df['monthly_packets'].mean() if len(hostel_df) > 0 else 13.25\n        avg_d = day_df['monthly_packets'].mean() if len(day_df) > 0 else 10.14\n        h_demand = self.hostel_pop * avg_h\n        d_demand = self.day_pop * avg_d\n        return h_demand, d_demand, h_demand + d_demand\n\n    def simulate_price_elasticity(self, price=20.0, base_price=20.0, ped=-0.85):\n        h_dem, d_dem, total_dem = self.calculate_base_demand()\n        multiplier = (price / base_price) ** ped\n        return total_dem * multiplier\n\n# 3. Inventory and supply chain optimiser\nclass SupplyChainOptimizer:\n    def __init__(self, ordering_cost_S=500.0, holding_cost_H=5.0, z_factor=1.65):\n        self.S = ordering_cost_S\n        self.H = holding_cost_H\n        self.Z = z_factor\n\n    def compute_eoq_rop(self, monthly_demand, lead_time_days, std_daily_demand=150):\n        annual_demand = monthly_demand * 12.0\n        daily_demand = monthly_demand / 30.0\n        eoq = np.sqrt((2.0 * annual_demand * self.S) / self.H)\n        ss = self.Z * std_daily_demand * np.sqrt(lead_time_days)\n        rop = (daily_demand * lead_time_days) + ss\n        return {\n            'annual_demand': annual_demand,\n            'daily_demand': daily_demand,\n            'eoq': round(eoq, 0),\n            'safety_stock': round(ss, 0),\n            'reorder_point': round(rop, 0),\n        }\n\n# 4. Run\nif __name__ == '__main__':\n    df = load_and_preprocess('UPES Noodle Census (Responses).xlsx')\n    demand = CampusDemandModel(df)\n    h_dem, d_dem, total = demand.calculate_base_demand()\n    print(f'Monthly demand: {total:,.0f} packets')\n    optimiser = SupplyChainOptimizer()\n    print('Hostel kiosks:', optimiser.compute_eoq_rop(h_dem, lead_time_days=2, std_daily_demand=150))\n    print('Food court:', optimiser.compute_eoq_rop(d_dem, lead_time_days=3, std_daily_demand=120))\n";
+  document.getElementById("pycode").textContent = PY;
+  var DEF = {hostel:6000, day:4000, price:20, cogs:60, opex:20, ped:-0.85, s:500, h:5, ltk:2, ltf:3, z:"1.65"};
+  var SD_K = 150, SD_F = 120, BASE = 20;
+  function avgMonthly(g) {
+    var rows = ROWS.filter(function (r) { return r[0] === g; });
+    return rows.reduce(function (a, r) { return a + PK[r[4]] * 4.33; }, 0) / rows.length;
+  }
+  var perH = avgMonthly("H"), perD = avgMonthly("D");
+  var inr = new Intl.NumberFormat("en-IN");
+  function rs(x) { return "\u20B9" + inr.format(Math.round(x)); }
+  function n(x) { return inr.format(Math.round(x)); }
+  function v(id) { return parseFloat(document.getElementById(id).value); }
+  var M = {};
+
+  function calc() {
+    var p = {hostel:v("hostel"), day:v("day"), price:v("price"), cogs:v("cogs"), opex:v("opex"), ped:v("ped"), s:v("s"), h:v("h"), ltk:v("ltk"), ltf:v("ltf"), z:v("z")};
+    var mult = Math.pow(p.price / BASE, p.ped);
+    var hMon = Math.round(p.hostel * perH * mult), dMon = Math.round(p.day * perD * mult), tot = hMon + dMon;
+    var rev = tot * p.price, cogs = rev * p.cogs / 100, gp = rev - cogs, opex = rev * p.opex / 100, ebitda = gp - opex;
+    function outlet(mon, lt, sd) {
+      var ann = mon * 12, daily = mon / 30;
+      var eoq = Math.round(Math.sqrt(2 * ann * p.s / p.h));
+      var ss = Math.round(p.z * sd * Math.sqrt(lt));
+      var rop = Math.round(daily * lt + ss);
+      var orders = eoq ? ann / eoq : 0, avgInv = Math.round(eoq / 2 + ss);
+      var hold = avgInv * p.h, ord = orders * p.s;
+      return {mon:mon, ann:ann, daily:daily, lt:lt, eoq:eoq, ss:ss, rop:rop, orders:orders, avgInv:avgInv, hold:hold, ord:ord, total:hold + ord};
+    }
+    M = {p:p, mult:mult, hMon:hMon, dMon:dMon, tot:tot, rev:rev, cogs:cogs, gp:gp, opex:opex, ebitda:ebitda,
+         k:outlet(hMon, p.ltk, SD_K), f:outlet(dMon, p.ltf, SD_F)};
+  }
+
+  function render() {
+    calc(); var p = M.p;
+    document.getElementById("o_hostel").textContent = n(p.hostel);
+    document.getElementById("o_day").textContent = n(p.day);
+    document.getElementById("o_price").textContent = "\u20B9" + p.price;
+    document.getElementById("o_cogs").textContent = p.cogs + "%";
+    document.getElementById("o_opex").textContent = p.opex + "%";
+    document.getElementById("o_ped").textContent = p.ped.toFixed(2);
+    document.getElementById("o_s").textContent = rs(p.s);
+    document.getElementById("o_h").textContent = "\u20B9" + p.h.toFixed(1);
+    document.getElementById("o_ltk").textContent = p.ltk + (p.ltk === 1 ? " day" : " days");
+    document.getElementById("o_ltf").textContent = p.ltf + (p.ltf === 1 ? " day" : " days");
+
+    document.getElementById("l_dem").textContent = n(M.tot);
+    document.getElementById("l_split").textContent = n(M.hMon) + " in hostels, " + n(M.dMon) + " from day scholars";
+    document.getElementById("l_rev").textContent = rs(M.rev);
+    document.getElementById("l_ann").textContent = rs(M.rev * 12) + " a year";
+    document.getElementById("l_ebitda").textContent = rs(M.ebitda);
+    document.getElementById("l_marg").textContent = (M.rev ? (M.ebitda / M.rev * 100).toFixed(1) : "0.0") + "% margin, after cost of goods (" + p.cogs + "%) and operating costs (" + p.opex + "%)";
+    document.getElementById("l_eoq").textContent = n(M.k.eoq) + " / " + n(M.k.rop);
+
+    // Elasticity chart
+    var svg = document.getElementById("elastic"); svg.innerHTML = "";
+    var prices = []; for (var x = 10; x <= 40; x += 1) prices.push(x);
+    var base = p.hostel * perH + p.day * perD;
+    var pts = prices.map(function (pr) { var d = base * Math.pow(pr / BASE, p.ped); return {p:pr, d:d, r:d * pr}; });
+    var L = 70, R = 570, T = 24, B = 270;
+    var maxR = Math.max.apply(null, pts.map(function (o) { return o.r; })) || 1;
+    var maxD = Math.max.apply(null, pts.map(function (o) { return o.d; })) || 1;
+    function X(pr) { return L + (pr - 10) / 30 * (R - L); }
+    function YR(r) { return B - r / maxR * (B - T); }
+    function YD(d) { return B - d / maxD * (B - T); }
+    [10, 15, 20, 25, 30, 35, 40].forEach(function (pr) {
+      svg.appendChild(el("line", {x1:X(pr), x2:X(pr), y1:T, y2:B, stroke:"#dfe2ec"}));
+      svg.appendChild(el("text", {x:X(pr), y:B + 20, "text-anchor":"middle", "font-size":13, fill:"#4a5070"}, "\u20B9" + pr));
+    });
+    svg.appendChild(el("line", {x1:L, x2:R, y1:B, y2:B, stroke:"#1e2340"}));
+    function path(f) { return pts.map(function (o, i) { return (i ? "L" : "M") + X(o.p).toFixed(1) + " " + f(o).toFixed(1); }).join(" "); }
+    svg.appendChild(el("path", {d:path(function (o) { return YD(o.d); }), fill:"none", stroke:"#9aa0b4", "stroke-width":3, "stroke-dasharray":"6 5"}));
+    svg.appendChild(el("path", {d:path(function (o) { return YR(o.r); }), fill:"none", stroke:"#1e2340", "stroke-width":3.5}));
+    var cur = {p:p.price, d:M.tot, r:M.rev};
+    svg.appendChild(el("line", {x1:X(cur.p), x2:X(cur.p), y1:T, y2:B, stroke:"#ffcf33", "stroke-width":4}));
+    svg.appendChild(el("circle", {cx:X(cur.p), cy:YR(cur.r), r:7, fill:"#ffcf33", stroke:"#1e2340", "stroke-width":3}));
+    var lx = X(cur.p) + (cur.p > 30 ? -10 : 10), anc = cur.p > 30 ? "end" : "start";
+    svg.appendChild(el("text", {x:lx, y:B - 34, "font-size":14, "font-weight":700, "text-anchor":anc}, "At \u20B9" + cur.p + ": " + rs(cur.r) + " a month"));
+    svg.appendChild(el("text", {x:lx, y:B - 16, "font-size":13, fill:"#4a5070", "text-anchor":anc}, n(cur.d) + " packets"));
+    var last = pts[pts.length - 1], first = pts[0];
+    svg.appendChild(el("text", {x:R + 6, y:YR(last.r) + 4, "font-size":13, "font-weight":700}, "Revenue"));
+    svg.appendChild(el("text", {x:R + 6, y:YD(last.d) + 4, "font-size":13, fill:"#4a5070"}, "Packets"));
+    svg.appendChild(el("text", {x:R, y:B + 42, "text-anchor":"end", "font-size":13}, "price per packet"));
+    var note = p.ped > -1
+      ? "With elasticity of " + p.ped.toFixed(2) + ", demand is inelastic: a 10% price rise loses only about " + Math.abs(p.ped * 10).toFixed(1) + "% of packets, so revenue keeps rising with price. In practice competing shops and the printed MRP stop this long before \u20B940, which is why the price elasticity is the number I would most like to measure properly."
+      : p.ped < -1 ? "With elasticity of " + p.ped.toFixed(2) + ", demand is elastic: raising the price loses proportionally more packets, so revenue falls as price rises."
+      : "With elasticity of exactly \u22121, revenue stays flat whatever the price.";
+    document.getElementById("elasticNote").textContent = note;
+
+    // Inventory tables
+    var k = M.k, f = M.f;
+    document.getElementById("invTbl").innerHTML =
+      "<thead><tr><th>Outlet</th><th>Packets a month</th><th>A year (D)</th><th>A day</th><th>Lead time</th><th>Order size (EOQ)</th><th>Safety stock</th><th>Reorder point</th></tr></thead><tbody>" +
+      [["Hostel night kiosks", k], ["Central food court", f]].map(function (o) { var x = o[1];
+        return "<tr><td>" + o[0] + "</td><td>" + n(x.mon) + "</td><td>" + n(x.ann) + "</td><td>" + x.daily.toFixed(1) + "</td><td>" + x.lt + " d</td><td><b>" + n(x.eoq) + "</b></td><td>" + n(x.ss) + "</td><td><b>" + n(x.rop) + "</b></td></tr>"; }).join("") + "</tbody>";
+    document.getElementById("logTbl").innerHTML =
+      "<thead><tr><th>Outlet</th><th>Orders a year</th><th>Average stock</th><th>Holding cost</th><th>Ordering cost</th><th>Total</th></tr></thead><tbody>" +
+      [["Hostel night kiosks", k], ["Central food court", f]].map(function (o) { var x = o[1];
+        return "<tr><td>" + o[0] + "</td><td>" + x.orders.toFixed(1) + "</td><td>" + n(x.avgInv) + "</td><td>" + rs(x.hold) + "</td><td>" + rs(x.ord) + "</td><td><b>" + rs(x.total) + "</b></td></tr>"; }).join("") +
+      "</tbody><tfoot><tr><td>Both outlets</td><td></td><td></td><td>" + rs(k.hold + f.hold) + "</td><td>" + rs(k.ord + f.ord) + "</td><td>" + rs(k.total + f.total) + "</td></tr></tfoot>";
+
+    // P&L
+    var rows = "", T2 = {d:0, r:0, c:0, g:0, o:0, e:0};
+    for (var m = 1; m <= 12; m++) {
+      rows += "<tr><td>Month " + m + "</td><td>" + n(M.tot) + "</td><td>" + rs(M.rev) + "</td><td>" + rs(M.cogs) + "</td><td>" + rs(M.gp) + "</td><td>" + rs(M.opex) + "</td><td>" + rs(M.ebitda) + "</td></tr>";
+      T2.d += M.tot; T2.r += M.rev; T2.c += M.cogs; T2.g += M.gp; T2.o += M.opex; T2.e += M.ebitda;
+    }
+    document.getElementById("pnlTbl").innerHTML = "<thead><tr><th>Period</th><th>Packets</th><th>Revenue</th><th>Cost of goods</th><th>Gross profit</th><th>Op. costs</th><th>EBITDA</th></tr></thead><tbody>" + rows +
+      "</tbody><tfoot><tr><td>Year</td><td>" + n(T2.d) + "</td><td>" + rs(T2.r) + "</td><td>" + rs(T2.c) + "</td><td>" + rs(T2.g) + "</td><td>" + rs(T2.o) + "</td><td>" + rs(T2.e) + "</td></tr></tfoot>";
+  }
+
+  function download(name, lines) {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + lines.join("\n")], {type:"text/csv"}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.getElementById("ctl").addEventListener("input", render);
+  document.getElementById("ctl").addEventListener("change", render);
+  document.getElementById("reset").addEventListener("click", function () {
+    for (var key in DEF) document.getElementById(key).value = DEF[key];
+    render();
+  });
+  document.getElementById("sumcsv").addEventListener("click", function () {
+    var p = M.p, k = M.k, f = M.f;
+    download("noodle-model-summary.csv", ["Metric,Value",
+      "Hostellers," + p.hostel, "Day scholars," + p.day, "Price per packet (INR)," + p.price,
+      "Cost of goods (% of revenue)," + p.cogs, "Operating costs (% of revenue)," + p.opex, "Price elasticity," + p.ped,
+      "Packets per hosteller per month (survey)," + perH.toFixed(2), "Packets per day scholar per month (survey)," + perD.toFixed(2),
+      "Packets a month," + M.tot, "Revenue a month (INR)," + M.rev.toFixed(0), "Cost of goods a month (INR)," + M.cogs.toFixed(0),
+      "Operating costs a month (INR)," + M.opex.toFixed(0), "EBITDA a month (INR)," + M.ebitda.toFixed(0),
+      "Kiosk EOQ," + k.eoq, "Kiosk safety stock," + k.ss, "Kiosk reorder point," + k.rop,
+      "Food court EOQ," + f.eoq, "Food court safety stock," + f.ss, "Food court reorder point," + f.rop,
+      "Total yearly stock cost (INR)," + (k.total + f.total).toFixed(0)]);
+  });
+  document.getElementById("pnlcsv").addEventListener("click", function () {
+    var L2 = ["Period,Packets,Revenue (INR),Cost of goods (INR),Gross profit (INR),Operating costs (INR),EBITDA (INR)"];
+    for (var m = 1; m <= 12; m++) L2.push(["Month " + m, M.tot, M.rev.toFixed(0), M.cogs.toFixed(0), M.gp.toFixed(0), M.opex.toFixed(0), M.ebitda.toFixed(0)].join(","));
+    download("noodle-model-pnl.csv", L2);
+  });
+  document.getElementById("copypy").addEventListener("click", function () {
+    var btn = this;
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy code"; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(PY).then(done, function () { btn.textContent = "Select the code and copy it"; });
+  });
+  var tabs = document.querySelectorAll('[role="tab"]');
+  tabs.forEach(function (tb) {
+    tb.addEventListener("click", function () {
+      tabs.forEach(function (o) { var on = o === tb; o.setAttribute("aria-selected", on); document.getElementById(o.getAttribute("aria-controls")).hidden = !on; });
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
